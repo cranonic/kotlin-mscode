@@ -1,0 +1,44 @@
+{
+  "id": "language-support.kotlin",
+  "name": "Kotlin",
+  "publisher": "Dev. Sourav Chand",
+  "description": "Kotlin language support.",
+  "version": "1.0.0",
+  "category": "Language Support",
+  "tags": ["kotlin", "android", "jetpack-compose", "gradle", "lsp", "inlay-hints", "formatting", "diagnostics"],
+  "activates": ["kotlin"],
+  "icon": "image/icon.png",
+  "iconColor": "#7F52FF",
+  "iconLetter": "Kt",
+  "main": "dist/main.js",
+  "source": "src/main.js",
+  "readme": "README.md",
+  "license": "LICENSE.txt",
+  "contributes": {
+    "languages": [
+      {
+        "id": "kotlin",
+        "extensions": [".kt", ".kts"],
+        "aliases": ["Kotlin", "kotlin", "kt", "kts"]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "kotlin",
+        "path": "./snippets/kotlin.json"
+      }
+    ],
+    "commands": [
+      { "id": "kotlin.lspActions", "title": "Kotlin: Language Server Controls", "icon": "code" },
+      { "id": "kotlin.startServer", "title": "Kotlin: Start Language Server", "icon": "play" },
+      { "id": "kotlin.stopServer", "title": "Kotlin: Stop Language Server", "icon": "debug-stop" },
+      { "id": "kotlin.restartServer", "title": "Kotlin: Restart Language Server", "icon": "refresh" },
+      { "id": "kotlin.selectServerMode", "title": "Kotlin: Switch Server Mode (Web Worker / Terminal)", "icon": "settings" },
+      { "id": "kotlin.organizeImports", "title": "Kotlin: Organize Imports", "icon": "list-ordered" },
+      { "id": "kotlin.formatDocument", "title": "Kotlin: Format Document", "icon": "symbol-keyword" },
+      { "id": "kotlin.runFile", "title": "Kotlin: Run Kotlin File", "icon": "play" },
+      { "id": "kotlin.installServer", "title": "Kotlin: Reinstall Terminal Language Server", "icon": "cloud-download" }
+    ],
+    "configuration": "settings.json"
+  }
+}

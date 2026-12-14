@@ -1,0 +1,99 @@
+{
+  "lsp.kotlin.enabled": {
+    "title": "Enable Kotlin Language Features",
+    "type": "boolean",
+    "default": true,
+    "description": "Enable Kotlin Language Server diagnostics, completions, inlay hints, navigation, and formatting.",
+    "subCategory": "Kotlin",
+    "order": 1
+  },
+  "kotlin.server.mode": {
+    "title": "Kotlin Language Server Mode",
+    "type": "select",
+    "default": "terminal",
+    "enum": ["terminal","web-worker"],
+    "enumDescriptions": [
+    "External kotlin-language-server (JVM) via native terminal / Alpine proot",
+      "Built-in Kotlin Web Worker LSP (fast, works offline on mobile and browser)"
+    ],
+    "description": "Choose between the bundled Kotlin Web Worker LSP and the external JVM kotlin-language-server.",
+    "subCategory": "Kotlin > Server",
+    "order": 2
+  },
+  "kotlin.statusBar.enabled": {
+    "title": "Show LSP Status Bar Item",
+    "type": "boolean",
+    "default": true,
+    "description": "Display the {Kotlin} language server indicator and Quick Pick controls in the status bar.",
+    "subCategory": "Kotlin > Status Bar",
+    "order": 3
+  },
+  "kotlin.diagnostics.enable": {
+    "title": "Enable Diagnostics",
+    "type": "boolean",
+    "default": true,
+    "description": "Report syntax errors, bracket/string mismatches, unused imports/variables, and Kotlin lint hints.",
+    "subCategory": "Kotlin > Diagnostics",
+    "order": 10
+  },
+  "kotlin.diagnostics.unused": {
+    "title": "Warn on Unused Variables & Imports",
+    "type": "boolean",
+    "default": true,
+    "description": "Highlight unused imports, unused local declarations, and var bindings that can be val.",
+    "subCategory": "Kotlin > Diagnostics",
+    "order": 11
+  },
+  "kotlin.diagnostics.nullSafetyHints": {
+    "title": "Warn on Non-Null Assertion (!!)",
+    "type": "boolean",
+    "default": true,
+    "description": "Suggest safe calls (?.) or Elvis operator (?:) instead of the !! operator.",
+    "subCategory": "Kotlin > Diagnostics",
+    "order": 12
+  },
+  "kotlin.completion.androidSupport": {
+    "title": "Android SDK & Jetpack Compose Intelligence",
+    "type": "boolean",
+    "default": true,
+    "description": "Provide built-in completions, hover docs, and auto-imports for Android SDK and Jetpack Compose APIs.",
+    "subCategory": "Kotlin > Suggest",
+    "order": 20
+  },
+  "kotlin.inlayHints.typeHints": {
+    "title": "Variable Type Inlay Hints",
+    "type": "boolean",
+    "default": true,
+    "description": "Show inferred type hints inline for val/var declarations without explicit type annotations.",
+    "subCategory": "Kotlin > Inlay Hints",
+    "order": 30
+  },
+  "kotlin.inlayHints.parameterHints": {
+    "title": "Parameter Name Inlay Hints",
+    "type": "boolean",
+    "default": true,
+    "description": "Show parameter name hints at function and composable call sites.",
+    "subCategory": "Kotlin > Inlay Hints",
+    "order": 31
+  },
+  "kotlin.format.tabSize": {
+    "title": "Indent Size",
+    "type": "number",
+    "default": 4,
+    "minimum": 2,
+    "maximum": 8,
+    "description": "Spaces per indentation level for Kotlin formatting (official Kotlin style guide uses 4).",
+    "subCategory": "Kotlin > Format",
+    "order": 40
+  },
+  "kotlin.jvm.maxHeapMb": {
+    "title": "Terminal Server Max Heap (MB)",
+    "type": "number",
+    "default": 768,
+    "minimum": 256,
+    "maximum": 4096,
+    "description": "Maximum JVM heap size (-Xmx) for external kotlin-language-server in terminal mode.",
+    "subCategory": "Kotlin > Server",
+    "order": 50
+  }
+}

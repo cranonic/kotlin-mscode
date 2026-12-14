@@ -1,0 +1,14 @@
+{
+  "name": "language-support-kotlin",
+  "version": "1.0.0",
+  "type": "module",
+  "publisher": "Dev. Sourav Chand",
+  "license": "MIT",
+  "scripts": {
+    "build": "node ../../sdk/msce/bin/msce.js build",
+    "watch": "node ../../sdk/msce/bin/msce.js watch",
+    "package": "node ../../sdk/msce/bin/msce.js package"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

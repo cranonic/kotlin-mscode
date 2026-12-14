@@ -1,0 +1,206 @@
+{
+  "Main Function": {
+    "prefix": "main",
+    "body": [
+      "fun main(args: Array<String>) {",
+      "    $0",
+      "}"
+    ],
+    "description": "Kotlin main entry point function"
+  },
+  "Function": {
+    "prefix": "fun",
+    "body": [
+      "fun ${1:name}(${2:params}): ${3:Unit} {",
+      "    $0",
+      "}"
+    ],
+    "description": "Declare a Kotlin function"
+  },
+  "Suspend Function": {
+    "prefix": "sfun",
+    "body": [
+      "suspend fun ${1:name}(${2:params}): ${3:Unit} {",
+      "    $0",
+      "}"
+    ],
+    "description": "Declare a Kotlin suspending function"
+  },
+  "Data Class": {
+    "prefix": "dclass",
+    "body": [
+      "data class ${1:Model}(",
+      "    val ${2:id}: ${3:String},",
+      "    val ${4:name}: ${5:String}",
+      ")"
+    ],
+    "description": "Declare a Kotlin data class"
+  },
+  "Sealed Class": {
+    "prefix": "sclass",
+    "body": [
+      "sealed class ${1:UiState} {",
+      "    data object Loading : ${1:UiState}()",
+      "    data class Success(val data: ${2:String}) : ${1:UiState}()",
+      "    data class Error(val message: String) : ${1:UiState}()",
+      "}"
+    ],
+    "description": "Declare a Kotlin sealed class hierarchy"
+  },
+  "Sealed Interface": {
+    "prefix": "siface",
+    "body": [
+      "sealed interface ${1:Event} {",
+      "    data object ${2:Init} : ${1:Event}",
+      "    $0",
+      "}"
+    ],
+    "description": "Declare a Kotlin sealed interface"
+  },
+  "Object Singleton": {
+    "prefix": "obj",
+    "body": [
+      "object ${1:Singleton} {",
+      "    $0",
+      "}"
+    ],
+    "description": "Declare a Kotlin singleton object"
+  },
+  "Companion Object": {
+    "prefix": "comp",
+    "body": [
+      "companion object {",
+      "    private const val TAG = \"${1:ClassName}\"",
+      "    $0",
+      "}"
+    ],
+    "description": "Declare a companion object"
+  },
+  "When Expression": {
+    "prefix": "when",
+    "body": [
+      "when (${1:value}) {",
+      "    ${2:case1} -> $3",
+      "    else -> $0",
+      "}"
+    ],
+    "description": "Kotlin when expression"
+  },
+  "Try Catch": {
+    "prefix": "try",
+    "body": [
+      "try {",
+      "    $1",
+      "} catch (e: ${2:Exception}) {",
+      "    $0",
+      "}"
+    ],
+    "description": "Try/catch block"
+  },
+  "Coroutine Launch": {
+    "prefix": "launch",
+    "body": [
+      "${1:viewModelScope}.launch {",
+      "    $0",
+      "}"
+    ],
+    "description": "Launch a Kotlin coroutine"
+  },
+  "Coroutine WithContext IO": {
+    "prefix": "withio",
+    "body": [
+      "withContext(Dispatchers.IO) {",
+      "    $0",
+      "}"
+    ],
+    "description": "Switch coroutine context to Dispatchers.IO"
+  },
+  "Flow Builder": {
+    "prefix": "flow",
+    "body": [
+      "flow {",
+      "    emit($0)",
+      "}"
+    ],
+    "description": "Create a cold Kotlin Flow"
+  },
+  "MutableStateFlow": {
+    "prefix": "sflow",
+    "body": [
+      "private val _${1:state} = MutableStateFlow(${2:initialValue})",
+      "val ${1:state}: StateFlow<${3:Type}> = _${1:state}.asStateFlow()"
+    ],
+    "description": "Encapsulated MutableStateFlow + read-only StateFlow"
+  },
+  "Jetpack Compose Composable": {
+    "prefix": "compfn",
+    "body": [
+      "@Composable",
+      "fun ${1:MyScreen}(modifier: Modifier = Modifier) {",
+      "    Column(modifier = modifier) {",
+      "        $0",
+      "    }",
+      "}"
+    ],
+    "description": "Jetpack Compose @Composable function"
+  },
+  "Compose Remember State": {
+    "prefix": "remstate",
+    "body": [
+      "var ${1:value} by remember { mutableStateOf(${2:\"\"}) }"
+    ],
+    "description": "Jetpack Compose remembered mutable state"
+  },
+  "Compose LaunchedEffect": {
+    "prefix": "launchedeffect",
+    "body": [
+      "LaunchedEffect(${1:Unit}) {",
+      "    $0",
+      "}"
+    ],
+    "description": "Jetpack Compose LaunchedEffect side-effect"
+  },
+  "Android Activity": {
+    "prefix": "activity",
+    "body": [
+      "class ${1:MainActivity} : ComponentActivity() {",
+      "    override fun onCreate(savedInstanceState: Bundle?) {",
+      "        super.onCreate(savedInstanceState)",
+      "        setContent {",
+      "            $0",
+      "        }",
+      "    }",
+      "}"
+    ],
+    "description": "Android ComponentActivity with Jetpack Compose setContent"
+  },
+  "Android ViewModel": {
+    "prefix": "viewmodel",
+    "body": [
+      "class ${1:MainViewModel} : ViewModel() {",
+      "    private val _uiState = MutableStateFlow(${2:UiState()})",
+      "    val uiState: StateFlow<${2:UiState}> = _uiState.asStateFlow()",
+      "",
+      "    $0",
+      "}"
+    ],
+    "description": "Android Architecture ViewModel with StateFlow"
+  },
+  "JUnit Test": {
+    "prefix": "test",
+    "body": [
+      "@Test",
+      "fun `${1:should work as expected}`() {",
+      "    $0",
+      "}"
+    ],
+    "description": "Kotlin JUnit test method"
+  },
+  "Println": {
+    "prefix": "pln",
+    "body": [
+      "println($0)"
+    ],
+    "description": "Print line to stdout"
+  }
+}
